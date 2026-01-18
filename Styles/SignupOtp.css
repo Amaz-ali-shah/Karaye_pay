@@ -1,0 +1,293 @@
+/* src/Styles/SignupOtp.css - FIXED WITH ORIGINAL COLOR SCHEME */
+
+/* Main Container */
+.signup-otp-container {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f0f2f5 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Card Styles */
+.signup-otp-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+/* Header */
+.otp-icon {
+  background: linear-gradient(135deg, #1877f2, #8b5cf6);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: white;
+  font-size: 2rem;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #65676b;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.email-address {
+  font-weight: 600;
+  color: #1877f2;
+}
+
+/* OTP Input Section */
+.code-input-group {
+  margin-bottom: 24px;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1e21;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.code-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-align: center;
+  border: 2px solid #ccd0d5;
+  border-radius: 8px;
+  background: #f5f6f7;
+  color: #1c1e21; /* Changed from #000000 to match original */
+  transition: all 0.2s;
+}
+
+.code-input:focus {
+  outline: none;
+  border-color: #1877f2;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+  color: #1c1e21; /* Changed from #000000 to match original */
+}
+
+.code-input::placeholder {
+  color: #8a8d91;
+  letter-spacing: normal;
+  font-weight: normal;
+}
+
+.input-hint {
+  font-size: 13px;
+  color: #65676b;
+  margin-top: 6px;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+/* Status Info */
+.status-info {
+  background: #e7f3ff;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #1c1e21;
+}
+
+.status-value {
+  font-weight: bold;
+  color: #1877f2;
+}
+
+/* Error Message */
+.error-message {
+  background: #ffe3e3;
+  color: #c5292a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.error-message strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.proceed-btn {
+  background: #42b72a;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.proceed-btn:hover {
+  background: #36a420;
+}
+
+/* Verify Button */
+.verify-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #1877f2, #42b72a);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 20px;
+}
+
+.verify-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(24, 119, 242, 0.3);
+}
+
+.verify-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #cccccc, #999999);
+}
+
+/* Resend Section */
+.resend-section {
+  margin-bottom: 24px;
+}
+
+.resend-timer {
+  color: #65676b;
+  font-size: 14px;
+}
+
+.resend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid #1877f2;
+  color: #1877f2;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.resend-btn:hover:not(:disabled) {
+  background: #1877f2;
+  color: white;
+}
+
+.resend-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Troubleshoot Section */
+.troubleshoot-section {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid #e9ecef;
+  text-align: left;
+}
+
+.troubleshoot-section h4 {
+  margin-top: 0;
+  color: #1877f2;
+  margin-bottom: 10px;
+}
+
+.troubleshoot-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.troubleshoot-section li {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+
+/* Footer Links */
+.footer-links {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e4e6eb;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #1877f2;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.link-btn:hover {
+  background-color: #f0f2f5;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .signup-otp-card {
+    padding: 32px 24px;
+  }
+  
+  .otp-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .code-input {
+    font-size: 16px;
+    padding: 12px;
+  }
+  
+  .verify-btn {
+    padding: 14px;
+    font-size: 16px;
+  }
+}

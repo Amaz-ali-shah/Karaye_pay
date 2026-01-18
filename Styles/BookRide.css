@@ -1,0 +1,295 @@
+/* Container Layout */
+.book-ride-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f8f9fa;
+  overflow: hidden;
+}
+
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  width: 100%;
+}
+
+/* --- Floating Search Bar (TOP) --- */
+.search-container {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100; /* Must be higher than Leaflet */
+  width: 90%;
+  max-width: 450px;
+}
+
+.search-box {
+  background: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 8px;
+  color: #111; /* Explicit dark text */
+  width: 100%;
+}
+
+.divider {
+  height: 1px;
+  background: #eee;
+  margin: 0 8px;
+}
+
+/* --- Suggestions Dropdown --- */
+.suggestions-list {
+  background: white;
+  margin-top: 8px;
+  border-radius: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #f8f8f8;
+  color: #111;
+}
+
+.suggestion-item:hover {
+  background: #f0f7ff;
+}
+
+/* --- Floating Bottom Overlay --- */
+.ride-overlay {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  z-index: 1100;
+}
+
+/* Base style for all cards */
+.instruction-box, .rider-card, .arrival-card {
+  background: white !important;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  color: #111; /* Ensures text is visible */
+}
+
+/* Instruction Text */
+.instruction-box {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* --- Rider Selection Card --- */
+.rider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.rider-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #000;
+}
+
+.rider-header span {
+  background: #fff9db;
+  color: #fab005;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.total-fare {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #22c55e;
+}
+
+/* --- Action Buttons --- */
+.action-btns {
+  display: flex;
+  gap: 12px;
+}
+
+.accept-btn {
+  flex: 2;
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.deny-btn {
+  flex: 1;
+  background: #f1f3f5;
+  color: #495057;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accept-btn:hover { background: #1eb050; }
+.deny-btn:hover { background: #e9ecef; }
+
+/* --- Arrival State --- */
+.arrival-card {
+  text-align: center;
+  border: 2px solid #22c55e;
+}
+
+.pulse-icon {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* --- Map UI Buttons --- */
+.recenter-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 140px;
+  z-index: 1050;
+  background: white;
+  border: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.receipt-card {
+  background: #ffffff !important;
+  color: #111 !important;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.receipt-details {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.r-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.r-row.total {
+  border-top: 1px dashed #ddd;
+  padding-top: 10px;
+  font-weight: 800;
+  color: #000;
+  font-size: 1.2rem;
+}
+
+.rating-box {
+  margin: 15px 0;
+}
+
+.stars {
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.check-icon {
+  background: #22c55e;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 10px;
+}
+.radar-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 20px auto;
+}
+
+.radar-circle {
+  width: 100%;
+  height: 100%;
+  border: 3px solid #000;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.radar-ping {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.stat-card.active h3 {
+  color: #22c55e;
+  text-transform: capitalize;
+}
